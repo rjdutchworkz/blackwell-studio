@@ -1,0 +1,45 @@
+# Prepared only. This does not run on push and does not enable GitHub Pages.
+# Do not dispatch it until the owner approves launch. A person must enable Pages first.
+name: Deploy GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type LAUNCH to deploy. Any other value refuses.
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    if: github.event.inputs.confirm == 'LAUNCH'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install and build the launch site
+        working-directory: site
+        env:
+          VITE_PUBLIC_LAUNCH: 'true'
+          VITE_SITE_URL: https://blackwellstudio.nl
+        run: |
+          npm ci
+          npm run build
+          printf '%s\n' 'blackwellstudio.nl' > dist/CNAME
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
