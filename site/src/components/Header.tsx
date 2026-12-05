@@ -3,8 +3,10 @@ import { createPortal } from 'react-dom'
 import { navCta, primaryNav } from '../content/navigation'
 import { SHOW_WORK } from '../content/work'
 import { goTo } from '../lib/navigate'
+import { sectionHref, sitePath } from '../lib/routes'
 import { ButtonLink } from './ButtonLink'
 import { useMenu } from './MenuContext'
+import { useSiteRoute } from './SiteRoute'
 import { StaggerLabel } from './StaggerLabel'
 import { Monogram, Wordmark } from './Wordmark'
 
@@ -12,6 +14,8 @@ const items = primaryNav.filter((item) => (item.requiresWork ? SHOW_WORK : true)
 
 export function Header() {
   const { open, setOpen } = useMenu()
+  const route = useSiteRoute()
+  const onHome = route === 'home'
   const toggleRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const returnFocus = useRef(true)
@@ -59,6 +63,10 @@ export function Header() {
   const closeAndGo = (id: string) => {
     returnFocus.current = false
     setOpen(false)
+    if (!onHome) {
+      window.location.assign(`${sitePath('/')}#${id}`)
+      return
+    }
     goTo(id)
   }
 
@@ -68,9 +76,10 @@ export function Header() {
         <div className="shell nav-bar">
           <a
             className="brand-link"
-            href="#top"
+            href={sitePath('/')}
             aria-label="Blackwell Studio, home"
             onClick={(event) => {
+              if (!onHome) return
               event.preventDefault()
               goTo('top')
             }}
@@ -88,9 +97,10 @@ export function Header() {
                 <li key={item.id}>
                   <a
                     className="nav-link"
-                    href={item.href}
+                    href={sectionHref(route, item.id)}
                     data-flip=""
                     onClick={(event) => {
+                      if (!onHome) return
                       event.preventDefault()
                       goTo(item.id)
                     }}
@@ -100,7 +110,7 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <ButtonLink href={navCta.href} label={navCta.label} variant="primary" />
+            <ButtonLink href={onHome ? navCta.href : `${sitePath('/')}#quote`} label={navCta.label} variant="primary" />
           </nav>
           <button
             ref={toggleRef}
@@ -137,7 +147,7 @@ export function Header() {
                   {items.map((item, index) => (
                     <li key={item.id}>
                       <a
-                        href={item.href}
+                        href={sectionHref(route, item.id)}
                         data-flip=""
                         onClick={(event) => {
                           event.preventDefault()
@@ -153,7 +163,7 @@ export function Header() {
               </nav>
               <div className="menu-cta">
                 <ButtonLink
-                  href={navCta.href}
+                  href={onHome ? navCta.href : `${sitePath('/')}#quote`}
                   label={navCta.label}
                   variant="primary"
                   onNavigate={() => {

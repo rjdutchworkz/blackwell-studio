@@ -20,3 +20,4 @@ Gemfile.lock
 # Vite site. preview/ is a static reference and is not build output.
 site/node_modules/
 site/dist/
+site/dist-ssr/

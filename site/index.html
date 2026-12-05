@@ -2,8 +2,10 @@
 <html lang="en" data-theme="blackwell">
   <head>
     <meta charset="UTF-8" />
-    <script>document.documentElement.classList.add('js')</script>
+    <script src="%BASE_URL%boot.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href="__CANONICAL__" />
     <title>Blackwell Studio: Your brand comes first.</title>
     <meta
       name="description"
@@ -32,6 +34,24 @@
     <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="%BASE_URL%favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-180.png" sizes="180x180" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Blackwell Studio",
+            "url": "https://blackwellstudio.nl",
+            "email": "info@blackwellstudio.nl"
+          },
+          {
+            "@type": "WebSite",
+            "name": "Blackwell Studio",
+            "url": "https://blackwellstudio.nl"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

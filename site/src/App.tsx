@@ -4,23 +4,31 @@ import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { MenuProvider, useMenu } from './components/MenuContext'
+import { NotFoundPage } from './components/NotFoundPage'
 import { PreviewBanner } from './components/PreviewBanner'
+import { PrivacyPage } from './components/PrivacyPage'
 import { Process } from './components/Process'
 import { Quote } from './components/Quote'
+import { SiteRouteProvider } from './components/SiteRoute'
+import { TermsPage } from './components/TermsPage'
 import { Why } from './components/Why'
 import { Work } from './components/Work'
 import { Hero } from './components/Hero'
 import { SHOW_WORK } from './content/work'
+import { currentPath, routeFromPath, type RouteId } from './lib/routes'
 
-export function App() {
+export function App({ path }: { path?: string }) {
+  const route = routeFromPath(currentPath(path))
   return (
-    <MenuProvider>
-      <Frame />
-    </MenuProvider>
+    <SiteRouteProvider route={route}>
+      <MenuProvider>
+        <Frame route={route} />
+      </MenuProvider>
+    </SiteRouteProvider>
   )
 }
 
-function Frame() {
+function Frame({ route }: { route: RouteId }) {
   const { open } = useMenu()
 
   useEffect(() => {
@@ -40,14 +48,21 @@ function Frame() {
       </a>
       <PreviewBanner inert={open} />
       <Header />
-      <main id="main" tabIndex={-1} inert={open ? true : undefined}>
-        <Hero />
-        <Why />
-        {SHOW_WORK ? <Work /> : null}
-        <Quote />
-        <Process />
-        <About />
-        <Contact />
+      <main id="main" tabIndex={-1} inert={open ? true : undefined} className={route === 'home' ? undefined : 'legal-main'}>
+        {route === 'home' ? (
+          <>
+            <Hero />
+            <Why />
+            {SHOW_WORK ? <Work /> : null}
+            <Quote />
+            <Process />
+            <About />
+            <Contact />
+          </>
+        ) : null}
+        {route === 'privacy' ? <PrivacyPage /> : null}
+        {route === 'terms' ? <TermsPage /> : null}
+        {route === 'not-found' ? <NotFoundPage /> : null}
       </main>
       <Footer inert={open} />
     </>

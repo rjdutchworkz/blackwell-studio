@@ -25,17 +25,24 @@ npm run preview
 
 `npm run build` typechecks and writes `dist/`. `npm run preview` serves that build. Neither command deploys anything.
 
-## GitHub Pages (documentation only)
+## Preview build and launch build
 
-Do not enable Pages, change repository settings, or touch DNS from this preview. When a deploy is approved later, a project site for this repository would use the base path `/blackwell-studio/`:
+The default build is the design preview. It keeps `noindex, nofollow`, `robots.txt` with `Disallow: /`, no sitemap, and the “Design preview, not live.” banner.
 
 ```bash
-VITE_BASE=/blackwell-studio/ npm run build
+npm run build
+npm run preview
 ```
 
-Publish the contents of `site/dist/` (not the repository root) as the Pages artifact. `VITE_BASE` is read in `vite.config.ts`. Leave it unset for local `/`.
+The public build is opt-in. It does not run unless both variables are set. It writes `index, follow`, allows crawling, adds `sitemap.xml` for `/`, `/privacy` and `/terms`, and uses absolute canonical and `og:image` URLs on `https://blackwellstudio.nl`.
 
-Before that deploy, remove the `noindex, nofollow` robots meta in `index.html` and replace `public/robots.txt`, which currently disallows all crawlers. An absolute `og:image` URL should be set once a public origin exists. This repository does not include a canonical URL.
+```bash
+VITE_PUBLIC_LAUNCH=true VITE_SITE_URL=https://blackwellstudio.nl npm run build
+```
+
+`VITE_LEGAL_DRAFT` defaults to showing the draft notice on `/privacy` and `/terms`. Set `VITE_LEGAL_DRAFT=false` only after legal review.
+
+Do not enable GitHub Pages or change DNS from this preview. The later custom-domain steps are in `../docs/LAUNCH.md`. A project-site base path, if ever used, is `VITE_BASE=/blackwell-studio/`. Leave `VITE_BASE` unset for the apex site.
 
 ## Work section
 
