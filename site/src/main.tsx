@@ -1,13 +1,17 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
+import { currentPath } from './lib/routes'
 import './index.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Root element missing')
 
-createRoot(root).render(
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+if (root.dataset.prerendered === currentPath()) hydrateRoot(root, app)
+else createRoot(root).render(app)

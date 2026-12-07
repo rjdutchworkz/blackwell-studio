@@ -43,8 +43,8 @@ function writePage(path, html) {
 for (const [path, meta] of Object.entries(pageMeta)) {
   const app = render(path)
   let html = applyMeta(template, { path, ...meta })
-  html = html.replace('<div id="root"></div>', `<div id="root">${app}</div>`)
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript>${app}</noscript>`)
+  html = html.replace('<div id="root"></div>', `<div id="root" data-prerendered="${path}">${app}</div>`)
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '')
   if (!html.includes(meta.title) || !html.includes('rel="canonical"')) {
     throw new Error(`Meta missing for ${path}`)
   }

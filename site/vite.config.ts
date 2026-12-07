@@ -33,6 +33,21 @@ function launchFiles(env: Record<string, string>, base: string): Plugin {
   }
 }
 
+function previewLegalPages(base: string): Plugin {
+  const prefix = base.endsWith('/') ? base : `${base}/`
+  const paths = new Set([`${prefix}privacy`, `${prefix}terms`])
+  return {
+    name: 'blackwell-preview-legal-pages',
+    configurePreviewServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        const [path, query] = (request.url ?? '').split(/(?=\?)/, 2)
+        if (paths.has(path)) request.url = `${path}/index.html${query ?? ''}`
+        next()
+      })
+    },
+  }
+}
+
 // VITE_BASE is read at build time. Leave it unset for local `/`.
 // A later GitHub Pages deploy of this repo would use `/blackwell-studio/`.
 // VITE_PUBLIC_LAUNCH=true with VITE_SITE_URL=https://blackwellstudio.nl switches the public build.
@@ -42,7 +57,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    plugins: [react(), tailwindcss(), launchFiles(env, base)],
+    plugins: [react(), tailwindcss(), launchFiles(env, base), previewLegalPages(base)],
     build: {
       assetsInlineLimit: 4096,
     },
