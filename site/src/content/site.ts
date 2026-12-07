@@ -9,18 +9,18 @@ export const seo = {
 }
 
 export const hero = {
-  eyebrow: 'Independent advertising studio',
+  eyebrow: 'Independent creative & advertising studio',
   titleLead: 'Your brand',
-  titleAccent: 'comes',
-  titleEnd: 'first.',
-  subhead: 'We create advertising concepts, design and copy for businesses. Three distinct ideas give you a choice in how to make your offer stand out.',
-  primary: { label: proposal, href: '#quote' },
+  titleAccent: 'comes first.',
+  subhead: 'Three distinct advertising ideas for your business, each with its own design, message and reason for customers to act.',
+  primary: { label: 'Discuss your project', href: '#quote' },
   secondary: { label: 'Explore our work', href: '#work' },
 }
 
 export const services = {
   label: 'Services',
-  title: 'Three ideas. One clear brief.',
+  titleLead: 'Three ideas.',
+  titleEnd: 'One clear brief.',
   intro: 'A focused creative package for businesses preparing an advertising campaign.',
   items: [
     { title: 'Creative direction', detail: 'We define the audience, objective and message so each concept has a clear job.' },
@@ -60,7 +60,7 @@ export const faq = [
 ]
 
 export const contact = {
-  label: 'Ready when you are',
+  label: 'Ready when you are.',
   titleBefore: 'Let’s talk about',
   titleAccent: 'your brand.',
   intro: 'Tell us what you’re promoting and what you want the ads to achieve. We’ll use your brief to scope a creative proposal.',

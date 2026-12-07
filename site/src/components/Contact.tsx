@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { contact, salesEmail } from '../content/site'
+import { contact, proposal, salesEmail } from '../content/site'
 
 const emailLink = `mailto:${salesEmail}?subject=Creative%20proposal%20enquiry`
 
@@ -69,7 +69,7 @@ export function Contact() {
         <div className="enquiry-intro">
           <p className="section-kicker">{contact.label}</p>
           <h2 id="contact-title" className="h2">
-            {contact.titleBefore} <em className="accent">{contact.titleAccent}</em>
+            {contact.titleBefore}{' '}<br /><em className="accent">{contact.titleAccent}</em>
           </h2>
           <p className="quiet">{contact.intro}</p>
           <p className="enquiry-reassurance">{contact.reassurance}</p>
@@ -107,7 +107,7 @@ export function Contact() {
           <p className="field-note" id="draft-note">This opens your email app with a draft for you to review and send.</p>
           <div className="enquiry-actions">
             <button type="submit" className="btn btn-primary" aria-describedby="draft-note">
-              Open email draft <span aria-hidden="true">→</span>
+              {proposal} <span aria-hidden="true">→</span>
             </button>
             <button type="button" className="copy-brief" onClick={(event) => void copyDraft(event.currentTarget.form)}>
               Copy brief

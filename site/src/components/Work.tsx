@@ -1,6 +1,5 @@
-import { proposal } from '../content/site'
 import { WORK_WIDTHS, workConcepts, workSection, type WorkConcept } from '../content/work'
-import { ButtonLink } from './ButtonLink'
+import { goTo } from '../lib/navigate'
 
 function srcSet(id: string, ext: 'avif' | 'webp') {
   const base = import.meta.env.BASE_URL
@@ -8,7 +7,9 @@ function srcSet(id: string, ext: 'avif' | 'webp') {
 }
 
 function WorkExample({ concept }: { concept: WorkConcept }) {
-  const sizes = '(min-width: 900px) 33vw, calc(100vw - 40px)'
+  const sizes = concept.id === 'halvard'
+    ? '(min-width: 900px) min(1380px, 94vw), calc(100vw - 40px)'
+    : '(min-width: 900px) 48vw, calc(100vw - 40px)'
   const fallback = `${import.meta.env.BASE_URL}work/${concept.id}-4x5-720.webp`
 
   return (
@@ -39,13 +40,13 @@ function ConceptDetails({ concept }: { concept: WorkConcept }) {
     <details className="editorial-details concept-details">
       <summary aria-label={`Concept notes for ${concept.title}`}>Concept notes</summary>
       <dl>
-        <dt>Objective</dt>
+        <dt>The challenge</dt>
         <dd>{concept.objective}</dd>
         <dt>Audience</dt>
         <dd>{concept.audience}</dd>
-        <dt>Creative direction</dt>
+        <dt>The creative idea</dt>
         <dd>{concept.direction}</dd>
-        <dt>Message and action</dt>
+        <dt>The intended response</dt>
         <dd>“{concept.headline}” The ad invites readers to {concept.action.toLowerCase()}.</dd>
       </dl>
     </details>
@@ -61,16 +62,20 @@ export function Work() {
           <p className="quiet">{workSection.note}</p>
         </div>
         <div className="work-grid">
-          {workConcepts.map((concept) => (
-            <article className="work-card" key={concept.id}>
+          {workConcepts.map((concept, index) => (
+            <article className={index === 0 ? 'work-card work-feature' : 'work-card'} key={concept.id}>
               <WorkExample concept={concept} />
               <ConceptDetails concept={concept} />
             </article>
           ))}
         </div>
         <div className="work-enquiry">
-          <p>Let’s create something for your brand.</p>
-          <ButtonLink href="#quote" label={proposal} variant="ghost" />
+          <a href="#quote" onClick={(event) => {
+            event.preventDefault()
+            goTo('quote')
+          }}>
+            Let’s create something for your brand. <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>
