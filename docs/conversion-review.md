@@ -1,5 +1,13 @@
 # Blackwell Studio conversion review
 
+## Black Bordeaux direction
+
+The previous homepage already had a clear B2B offer, a portfolio ahead of the services, and a tested email-draft workflow. The small three-across work row and repeated split headings made the page read like an index. The redesign gives the bakehouse campaign its own landscape spread, the other concepts their original portrait and square shapes, and the service package a large editorial list. Obsidian frames the artwork, Bordeaux carries the hero and service offer, ivory gives the studio statement a pause, and Deep Wine highlights the enquiry. Rose Gold marks type, rules and focus states.
+
+The references informed different decisions. [Further](https://www.further.group/) and [Pentagram](https://www.pentagram.com/) informed the scale and the work-first sequence. [Superside](https://www.superside.com/), [StudioNow](https://studionow.com/) and [100 Pound Social](https://100poundsocial.com/about/) informed the clear package and process. The 100 Pound Social homepage was unavailable directly, so its indexed pages and About page were used. [Influence Hunter](https://influencehunter.com/), [ThrillX’s case study](https://thrillxdesign.com/influence-hunter-case-study/), [Sprava](https://spravadigital.com/cases/agency-website-redesign-with-conversion-growth) and [First Digital Media](https://firstdigitalmedia.co.uk/) informed the short enquiry route and the problem-to-response case notes.
+
+After launch approval, test whether the large opening campaign encourages more visitors to open concept notes and proceed to a proposal. Compare “Discuss your project” with “Request a creative proposal” using enquiry initiation and qualified leads as separate measures. The hero action is visible on the tested phone sizes, so the mobile design uses in-flow actions to keep the portfolio and enquiry unobstructed.
+
 ## Portfolio coverage
 
 Ottervale already represents premium homeware and e-commerce. Marlow & Pitch demonstrates appointment-led advertising for a specialist service, and Halvard Bakehouse shows a local retail visit as the desired action. All three are speculative, with no client or performance claims. The current collection gives prospects creative range. Higher-consideration enquiries for interiors and automotive are the clearest gaps.
