@@ -13,14 +13,6 @@ export function Why() {
             </h2>
             <p className="quiet">{why.line}</p>
           </div>
-          <div className="why-grid">
-            {why.cards.map((card) => (
-              <article className="why-card" key={card.index}>
-                <p className="label">{card.index}</p>
-                <h3 className="card-title">{card.title}</h3>
-              </article>
-            ))}
-          </div>
         </Reveal>
       </div>
     </section>

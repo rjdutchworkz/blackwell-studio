@@ -48,7 +48,7 @@ Do not enable GitHub Pages or change DNS from this preview. The later custom-dom
 
 `src/content/work.ts` exports `SHOW_WORK`. It is `true` for this preview. Set it to `false` to remove the section and its navigation links.
 
-Portfolio images are fictional spec concepts. Optimised AVIF and WebP files live in `public/work/` as `{id}-4x5-{width}` and `{id}-16x10-{width}`. Replace those files to swap the art. `scripts/build-assets.mjs` regenerates them from the handoff PNGs, plus the favicon PNGs and `public/og.png`.
+The portfolio shows ads for fictional brands. The cards use a photo crop from the responsive `{id}-4x5-{width}` AVIF and WebP files in `public/work/`. Edit the ad copy in `src/content/work.ts` and adjust the photo crop and typography in `src/index.css` when replacing the artwork. `scripts/build-assets.mjs` regenerates the source images, favicon PNGs and `public/og.png` from the handoff assets.
 
 ## Hero
 

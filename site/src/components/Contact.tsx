@@ -8,9 +8,8 @@ export function Contact() {
         <Reveal>
           <div className="contact-grid">
             <h2 id="contact-title" className="h2">
-              {contact.titleBefore} <em className="accent">{contact.titleAccent}</em> {contact.titleAfter}
+              {contact.titleBefore} <em className="accent">{contact.titleAccent}</em>
             </h2>
-            <p className="quiet">{contact.line}</p>
             <div className="mail-grid">
               <div className="mail-block">
                 <p className="label">{contact.general.label}</p>

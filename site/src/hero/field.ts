@@ -9,6 +9,16 @@ const MAX_PARTICLES = 2000
 const IVORY = [244, 241, 234]
 const WHITE = [255, 255, 255]
 const SILVER = [185, 189, 195]
+const RIPPLE_DURATION = 540
+const RIPPLE_REACH = 112
+const RIPPLE_WIDTH = 14
+const RIPPLE_WAKE = 32
+
+interface Ripple {
+  x: number
+  y: number
+  start: number
+}
 
 interface Field {
   n: number
@@ -20,6 +30,7 @@ interface Field {
   speed: Float32Array
   drift: Float32Array
   size: Float32Array
+  drawSize: Float32Array
   color: Float32Array
   kind: Uint8Array
   orbitCx: number
@@ -125,6 +136,7 @@ function buildField(cssW: number, cssH: number): Field {
     speed: new Float32Array(n),
     drift: new Float32Array(n),
     size: new Float32Array(n),
+    drawSize: new Float32Array(n),
     color: new Float32Array(n * 4),
     kind: new Uint8Array(n),
     orbitCx: ox + boxW * 0.46,
@@ -190,6 +202,7 @@ function buildField(cssW: number, cssH: number): Field {
     i += 1
   }
   field.n = i
+  field.drawSize.set(field.size)
   return field
 }
 
@@ -251,6 +264,7 @@ export function mountHeroField(
   let cssW = 0
   let cssH = 0
   let dpr = 1
+  let ripples: Ripple[] = []
   const listeners: Array<() => void> = []
 
   const context2d = () => canvas.getContext('2d', { alpha: true })
@@ -341,7 +355,7 @@ export function mountHeroField(
     gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 0, 0)
 
     gl.bindBuffer(gl.ARRAY_BUFFER, sizeBuf)
-    gl.bufferData(gl.ARRAY_BUFFER, field.size.subarray(0, field.n), gl.STATIC_DRAW)
+    gl.bufferData(gl.ARRAY_BUFFER, field.drawSize.subarray(0, field.n), gl.DYNAMIC_DRAW)
     gl.enableVertexAttribArray(2)
     gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 0, 0)
     gl.clear(gl.COLOR_BUFFER_BIT)
@@ -358,6 +372,18 @@ export function mountHeroField(
     elapsed += dt
     const t = elapsed * 0.001
     const ease = 1 - Math.exp(-dt / 160)
+    if (ripples.length && elapsed - ripples[0].start >= RIPPLE_DURATION) {
+      ripples = ripples.filter((ripple) => elapsed - ripple.start < RIPPLE_DURATION)
+    }
+    const waves = ripples.map((ripple) => {
+      const progress = (elapsed - ripple.start) / RIPPLE_DURATION
+      return {
+        ...ripple,
+        radius: RIPPLE_REACH * progress,
+        strength: Math.min(1, progress * 18, (1 - progress) * 4),
+      }
+    })
+    const waveEase = waves.length ? 1 - Math.exp(-dt / 22) : 0
     const radius = 120
     const radius2 = radius * radius
     for (let i = 0; i < field.n; i += 1) {
@@ -377,6 +403,8 @@ export function mountHeroField(
         tx = field.homeX[i] + Math.sin(a) * field.drift[i]
         ty = field.homeY[i] + Math.cos(a * 0.8) * field.drift[i] * 0.65
       }
+      const rippleX = tx
+      const rippleY = ty
       if (pointer) {
         const dx = tx - pointerX
         const dy = ty - pointerY
@@ -388,8 +416,33 @@ export function mountHeroField(
           ty += (dy / d) * force
         }
       }
-      field.x[i] += (tx - field.x[i]) * ease
-      field.y[i] += (ty - field.y[i]) * ease
+      let waveX = 0
+      let waveY = 0
+      let movement = 0
+      let accent = 0
+      for (const wave of waves) {
+        const dx = rippleX - wave.x
+        const dy = rippleY - wave.y
+        const distance = Math.hypot(dx, dy)
+        const offset = distance - wave.radius
+        if (distance > RIPPLE_REACH || offset >= RIPPLE_WIDTH || offset <= -RIPPLE_WAKE) continue
+
+        // The narrow front catches each point quickly, then the wake lets it drift back.
+        const phase = offset / (offset < 0 ? RIPPLE_WAKE : RIPPLE_WIDTH)
+        const pulse = (0.5 + 0.5 * Math.cos(Math.PI * phase)) * wave.strength
+        const reach = 1 - distance / RIPPLE_REACH
+        const displacement = pulse * reach * (68 + 12 * Math.sin(field.phase[i]))
+        const angle = distance > 0.5 ? Math.atan2(dy, dx) : field.phase[i]
+        const spread = angle + 0.22 * Math.sin(field.phase[i])
+        waveX += Math.cos(spread) * displacement
+        waveY += Math.sin(spread) * displacement
+        movement = Math.max(movement, pulse)
+        accent = Math.max(accent, pulse * Math.max(0, 1 - Math.abs(offset) / RIPPLE_WIDTH))
+      }
+      field.drawSize[i] = field.size[i] * (1 + accent * 0.45)
+      const response = movement > 0 ? waveEase : ease
+      field.x[i] += (tx + waveX - field.x[i]) * response
+      field.y[i] += (ty + waveY - field.y[i]) * response
     }
   }
 
@@ -410,6 +463,7 @@ export function mountHeroField(
         gl.clearColor(0, 0, 0, 0)
       }
     }
+    ripples = []
     field = buildField(cssW, cssH)
     draw()
   }
@@ -442,6 +496,22 @@ export function mountHeroField(
   const onLeave = () => {
     pointer = false
   }
+  const onSplash = (event: PointerEvent) => {
+    if (!field || !onscreen || !visible || !event.isPrimary || event.button !== 0) return
+    const target = event.target
+    if (!(target instanceof Element) || !canvas.closest('.hero')?.contains(target)) return
+    if (target.closest('a, button, input, select, textarea')) return
+
+    const rect = canvas.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    const dx = (x - field.orbitCx) / (field.orbitRx + 36)
+    const dy = (y - field.orbitCy) / (field.orbitRy + 36)
+    if (dx * dx + dy * dy > 1) return
+
+    ripples.push({ x, y, start: elapsed })
+    if (ripples.length > 4) ripples.shift()
+  }
   const onVisibility = () => {
     visible = !document.hidden
     if (visible) kick()
@@ -469,9 +539,11 @@ export function mountHeroField(
 
   if (live) {
     window.addEventListener('pointermove', onPointer, { passive: true })
+    window.addEventListener('pointerdown', onSplash, { passive: true })
     window.addEventListener('blur', onLeave)
     document.addEventListener('visibilitychange', onVisibility)
     listeners.push(() => window.removeEventListener('pointermove', onPointer))
+    listeners.push(() => window.removeEventListener('pointerdown', onSplash))
     listeners.push(() => window.removeEventListener('blur', onLeave))
     listeners.push(() => document.removeEventListener('visibilitychange', onVisibility))
     canvas.addEventListener('webglcontextlost', (event) => {

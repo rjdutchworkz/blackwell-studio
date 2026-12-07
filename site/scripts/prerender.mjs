@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { assetUrl, canonicalUrl, readLaunch } from '../launch-config.mjs'
 
 const root = resolve(import.meta.dirname, '..')
@@ -8,7 +9,7 @@ if (launch.isLaunch !== readLaunch(process.env).isLaunch) {
   throw new Error('Launch flag in dist/launch.json does not match the prerender environment')
 }
 
-const { render, pageMeta } = await import(resolve(root, 'dist-ssr/entry-server.js'))
+const { render, pageMeta } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
 
 function applyMeta(html, page) {

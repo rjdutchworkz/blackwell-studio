@@ -8,7 +8,6 @@ export function Quote() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="label">{quote.label}</p>
             <h2 id="quote-title" className="h2">
               {quote.title}
             </h2>
@@ -34,16 +33,12 @@ export function Quote() {
                 />
               </div>
             </div>
-            <div className="quote-excluded">
-              <p className="label quote-label">{quote.excludedLabel}</p>
-              <dl className="line-list">
-                {quote.excluded.map((item) => (
-                  <div className="line-item" key={item.title}>
-                    <dt>{item.title}</dt>
-                    <dd>{item.detail}</dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="quote-delivery">
+              <h3 className="label quote-label">{quote.deliveryLabel}</h3>
+              <div className="quote-scope quiet">
+                <p>{quote.formats}</p>
+                <p>{quote.scope}</p>
+              </div>
             </div>
           </div>
         </Reveal>

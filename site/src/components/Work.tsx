@@ -1,40 +1,35 @@
 import { WORK_WIDTHS, workConcepts, workSection, type WorkConcept } from '../content/work'
 import { Reveal } from './Reveal'
 
-function srcSet(id: string, ratio: '4x5' | '16x10', widths: readonly number[], ext: 'avif' | 'webp') {
+function srcSet(id: string, ext: 'avif' | 'webp') {
   const base = import.meta.env.BASE_URL
-  return widths.map((width) => `${base}work/${id}-${ratio}-${width}.${ext} ${width}w`).join(', ')
+  return WORK_WIDTHS.map((width) => `${base}work/${id}-4x5-${width}.${ext} ${width}w`).join(', ')
 }
 
-function WorkFigure({ concept }: { concept: WorkConcept }) {
-  const portraitSizes = '(min-width: 1100px) 300px, (min-width: 768px) 46vw, calc(100vw - 40px)'
-  const wideSizes = '(min-width: 1100px) 640px, calc(100vw - 48px)'
+function WorkExample({ concept }: { concept: WorkConcept }) {
+  const sizes = '(min-width: 900px) 33vw, calc(100vw - 40px)'
   const fallback = `${import.meta.env.BASE_URL}work/${concept.id}-4x5-720.webp`
 
   return (
-    <div className="work-figure">
-      <picture>
-        {concept.featured ? (
-          <>
-            <source
-              media="(min-width: 768px)"
-              type="image/avif"
-              srcSet={srcSet(concept.id, '16x10', WORK_WIDTHS.wide, 'avif')}
-              sizes={wideSizes}
-            />
-            <source
-              media="(min-width: 768px)"
-              type="image/webp"
-              srcSet={srcSet(concept.id, '16x10', WORK_WIDTHS.wide, 'webp')}
-              sizes={wideSizes}
-            />
-          </>
-        ) : null}
-        <source type="image/avif" srcSet={srcSet(concept.id, '4x5', WORK_WIDTHS.portrait, 'avif')} sizes={portraitSizes} />
-        <source type="image/webp" srcSet={srcSet(concept.id, '4x5', WORK_WIDTHS.portrait, 'webp')} sizes={portraitSizes} />
-        <img src={fallback} alt={concept.alt} width={1080} height={1350} loading="eager" decoding="async" />
-      </picture>
-    </div>
+    <figure className="work-card">
+      <div className={`work-ad work-ad--${concept.id}`}>
+        <p className="work-ad-brand">{concept.title}</p>
+        <picture className="work-ad-photo">
+          <source type="image/avif" srcSet={srcSet(concept.id, 'avif')} sizes={sizes} />
+          <source type="image/webp" srcSet={srcSet(concept.id, 'webp')} sizes={sizes} />
+          <img src={fallback} alt={concept.alt} width={1080} height={1350} loading="lazy" decoding="async" />
+        </picture>
+        <div className="work-ad-copy">
+          <p className="work-ad-headline">{concept.headline}</p>
+          <p>{concept.description}</p>
+          <p className="work-ad-action">{concept.action} <span aria-hidden="true">→</span></p>
+        </div>
+      </div>
+      <figcaption className="work-meta">
+        <h3>{concept.title}</h3>
+        <p>{concept.category}</p>
+      </figcaption>
+    </figure>
   )
 }
 
@@ -44,28 +39,16 @@ export function Work() {
       <div className="shell">
         <Reveal>
           <div className="section-head">
-            <p className="label">{workSection.label}</p>
             <h2 id="work-title" className="h2">
               {workSection.title}
             </h2>
+            <p className="quiet">{workSection.note}</p>
           </div>
           <div className="work-grid">
             {workConcepts.map((concept) => (
-              <article className={concept.featured ? 'work-card is-feature' : 'work-card'} key={concept.id}>
-                <WorkFigure concept={concept} />
-                <div className="work-meta">
-                  <p className="label">{workSection.disclaimer}</p>
-                  <p className="work-kicker">
-                    <span className="label">{concept.index}</span>
-                    <span>{concept.category}</span>
-                  </p>
-                  <h3 className="card-title">{concept.title}</h3>
-                  <p className="quiet">{concept.line}</p>
-                </div>
-              </article>
+              <WorkExample key={concept.id} concept={concept} />
             ))}
           </div>
-          <p className="work-note">{workSection.note}</p>
         </Reveal>
       </div>
     </section>

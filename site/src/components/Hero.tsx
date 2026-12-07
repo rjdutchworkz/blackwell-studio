@@ -1,4 +1,5 @@
 import { hero } from '../content/site'
+import { SHOW_WORK } from '../content/work'
 import { ParticleField } from '../hero/ParticleField'
 import { ButtonLink } from './ButtonLink'
 
@@ -32,9 +33,8 @@ export function Hero() {
               href={hero.primary.href}
               label={hero.primary.label}
               variant="primary"
-              ariaLabel={hero.primary.ariaLabel}
             />
-            <ButtonLink href={hero.secondary.href} label={hero.secondary.label} variant="ghost" />
+            {SHOW_WORK ? <ButtonLink href={hero.secondary.href} label={hero.secondary.label} variant="ghost" /> : null}
           </div>
         </div>
       </div>

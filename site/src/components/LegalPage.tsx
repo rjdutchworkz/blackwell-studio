@@ -14,7 +14,7 @@ export function LegalShell({
     <article className="legal">
       {showDraft ? (
         <p className="draft-notice" role="note">
-          DRAFT — not yet legally reviewed
+          Draft for legal review
         </p>
       ) : null}
       <h1 className="h2 legal-title">{title}</h1>

@@ -144,7 +144,7 @@ export function Header() {
               </div>
               <nav aria-label="Primary">
                 <ul className="menu-list">
-                  {items.map((item, index) => (
+                  {items.map((item) => (
                     <li key={item.id}>
                       <a
                         href={sectionHref(route, item.id)}
@@ -155,7 +155,6 @@ export function Header() {
                         }}
                       >
                         <StaggerLabel text={item.label} />
-                        <span className="menu-index">{String(index + 1).padStart(2, '0')}</span>
                       </a>
                     </li>
                   ))}
