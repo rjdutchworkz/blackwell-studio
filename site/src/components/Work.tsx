@@ -1,5 +1,6 @@
+import { proposal } from '../content/site'
 import { WORK_WIDTHS, workConcepts, workSection, type WorkConcept } from '../content/work'
-import { Reveal } from './Reveal'
+import { ButtonLink } from './ButtonLink'
 
 function srcSet(id: string, ext: 'avif' | 'webp') {
   const base = import.meta.env.BASE_URL
@@ -11,7 +12,7 @@ function WorkExample({ concept }: { concept: WorkConcept }) {
   const fallback = `${import.meta.env.BASE_URL}work/${concept.id}-4x5-720.webp`
 
   return (
-    <figure className="work-card">
+    <figure className="work-example">
       <div className={`work-ad work-ad--${concept.id}`}>
         <p className="work-ad-brand">{concept.title}</p>
         <picture className="work-ad-photo">
@@ -33,23 +34,44 @@ function WorkExample({ concept }: { concept: WorkConcept }) {
   )
 }
 
+function ConceptDetails({ concept }: { concept: WorkConcept }) {
+  return (
+    <details className="editorial-details concept-details">
+      <summary aria-label={`Concept notes for ${concept.title}`}>Concept notes</summary>
+      <dl>
+        <dt>Objective</dt>
+        <dd>{concept.objective}</dd>
+        <dt>Audience</dt>
+        <dd>{concept.audience}</dd>
+        <dt>Creative direction</dt>
+        <dd>{concept.direction}</dd>
+        <dt>Message and action</dt>
+        <dd>“{concept.headline}” The ad invites readers to {concept.action.toLowerCase()}.</dd>
+      </dl>
+    </details>
+  )
+}
+
 export function Work() {
   return (
     <section className="section on-dark" id="work" aria-labelledby="work-title" tabIndex={-1}>
       <div className="shell">
-        <Reveal>
-          <div className="section-head">
-            <h2 id="work-title" className="h2">
-              {workSection.title}
-            </h2>
-            <p className="quiet">{workSection.note}</p>
-          </div>
-          <div className="work-grid">
-            {workConcepts.map((concept) => (
-              <WorkExample key={concept.id} concept={concept} />
-            ))}
-          </div>
-        </Reveal>
+        <div className="section-head">
+          <h2 id="work-title" className="h2">{workSection.title}</h2>
+          <p className="quiet">{workSection.note}</p>
+        </div>
+        <div className="work-grid">
+          {workConcepts.map((concept) => (
+            <article className="work-card" key={concept.id}>
+              <WorkExample concept={concept} />
+              <ConceptDetails concept={concept} />
+            </article>
+          ))}
+        </div>
+        <div className="work-enquiry">
+          <p>Let’s create something for your brand.</p>
+          <ButtonLink href="#quote" label={proposal} variant="ghost" />
+        </div>
       </div>
     </section>
   )

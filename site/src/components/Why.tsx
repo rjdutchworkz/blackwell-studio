@@ -3,8 +3,8 @@ import { Reveal } from './Reveal'
 
 export function Why() {
   return (
-    <section className="section on-ivory" id="why" aria-labelledby="why-title" tabIndex={-1}>
-      <div className="shell">
+    <section className="section on-ivory studio-approach" id="why" aria-labelledby="why-title" tabIndex={-1}>
+      <div className="shell" id="about">
         <Reveal>
           <div className="section-head">
             <p className="label">{why.label}</p>

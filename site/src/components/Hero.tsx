@@ -18,7 +18,7 @@ export function Hero() {
               </span>
             </span>
           ))}
-          <br />
+          {' '}<br />
           <span className="word" style={{ animationDelay: '220ms' }}>
             <em className="accent">{hero.titleAccent}</em>
           </span>{' '}
@@ -34,7 +34,11 @@ export function Hero() {
               label={hero.primary.label}
               variant="primary"
             />
-            {SHOW_WORK ? <ButtonLink href={hero.secondary.href} label={hero.secondary.label} variant="ghost" /> : null}
+            {SHOW_WORK ? (
+              <a className="hero-work-link" href={hero.secondary.href}>
+                {hero.secondary.label} <span aria-hidden="true">↓</span>
+              </a>
+            ) : null}
           </div>
         </div>
       </div>
