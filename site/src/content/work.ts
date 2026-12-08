@@ -13,8 +13,6 @@ export interface WorkConcept {
   action: string
   alt: string
   direction: string
-  format: 'wide' | 'portrait' | 'square'
-  theme?: 'motors' | 'interiors' | 'fragrance'
   image: {
     stem: string
     widths: readonly number[]
@@ -51,8 +49,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a test drive',
         alt: 'An unbadged graphite estate car on a wet coastal road.',
         direction: 'A quiet coastal road puts the shape and road presence of the car first.',
-        format: 'square',
-        theme: 'motors',
         image: { stem: 'alderfen-road', widths: squareWidths, width: 720, height: 720 },
       },
       {
@@ -63,8 +59,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a test drive',
         alt: 'A view through the open tailgate toward a quiet coastal overlook.',
         direction: 'The open boot and weekend bag make the vehicle part of a believable trip.',
-        format: 'square',
-        theme: 'motors',
         image: { stem: 'alderfen-weekend', widths: squareWidths, width: 720, height: 720 },
       },
       {
@@ -75,8 +69,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a test drive',
         alt: 'An aerial view of a winding coastal road with an estate car in a bend.',
         direction: 'The aerial route turns the idea of a more useful test drive into a single graphic image.',
-        format: 'square',
-        theme: 'motors',
         image: { stem: 'alderfen-route', widths: squareWidths, width: 720, height: 720 },
       }
     ]
@@ -96,8 +88,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a design consultation',
         alt: 'A person sets down plates at a limestone kitchen island.',
         direction: 'Natural daylight and a small everyday gesture show how the room might feel in use.',
-        format: 'square',
-        theme: 'interiors',
         image: { stem: 'mereform-routine', widths: squareWidths, width: 720, height: 720 },
       },
       {
@@ -108,8 +98,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a design consultation',
         alt: 'A smoked-oak drawer beneath a pale limestone worktop.',
         direction: 'The close crop makes joinery and the material transition the reason to look.',
-        format: 'square',
-        theme: 'interiors',
         image: { stem: 'mereform-joinery', widths: squareWidths, width: 720, height: 720 },
       },
       {
@@ -120,8 +108,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a design consultation',
         alt: 'An overhead kitchen composition with a board, sink and bowl.',
         direction: 'An overhead view connects everyday actions and puts the layout first.',
-        format: 'square',
-        theme: 'interiors',
         image: { stem: 'mereform-layout', widths: squareWidths, width: 720, height: 720 },
       }
     ]
@@ -141,8 +127,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a sample',
         alt: 'A glass perfume bottle on wet slate beside a piece of cedar.',
         direction: 'The bottle and scent references are immediately legible through restrained product photography.',
-        format: 'square',
-        theme: 'fragrance',
         image: { stem: 'fenmere-cedar', widths: squareWidths, width: 720, height: 720 },
       },
       {
@@ -153,8 +137,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a sample',
         alt: 'A perfume bottle on a window ledge overlooking a rainy city at dusk.',
         direction: 'The quiet window scene associates the scent with a specific evening ritual.',
-        format: 'square',
-        theme: 'fragrance',
         image: { stem: 'fenmere-dusk', widths: squareWidths, width: 720, height: 720 },
       },
       {
@@ -165,8 +147,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
         action: 'Request a sample',
         alt: 'A glass perfume bottle where dry cedar meets wet slate.',
         direction: 'The boundary between wet stone and dry wood is a visual counterpart to the scent.',
-        format: 'square',
-        theme: 'fragrance',
         image: { stem: 'fenmere-boundary', widths: squareWidths, width: 720, height: 720 },
       }
     ]
@@ -185,7 +165,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
       action: 'Find the bakehouse',
       alt: 'Loaves of bread in a warmly lit bakehouse window.',
       direction: 'A wide night scene with one lit window makes the early bake the story. Heavy, condensed type gives the bakery its own voice.',
-      format: 'wide',
       image: { stem: 'halvard-4x5', widths: portraitWidths, width: 1080, height: 1350 },
     }],
   },
@@ -203,7 +182,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
       action: 'Book a tuning',
       alt: 'A close-up of the copper strings inside a piano.',
       direction: 'A vertical poster brings the viewer close to the strings. Warm copper tones and a quiet line of copy make regular care feel worthwhile.',
-      format: 'portrait',
       image: { stem: 'marlow-4x5', widths: portraitWidths, width: 1080, height: 1350 },
     }],
   },
@@ -221,7 +199,6 @@ export const workCampaigns: readonly WorkCampaign[] = [
       action: 'Explore the throws',
       alt: 'A folded charcoal throw on a pale stone plinth.',
       direction: 'A square still life puts the weave and weight of the throw in focus. Soft daylight and restrained type give the product room on the page.',
-      format: 'square',
       image: { stem: 'ottervale-4x5', widths: portraitWidths, width: 1080, height: 1350 },
     }],
   },

@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react'
 import type { WorkConcept } from '../content/work'
+import { WorkComposition } from './WorkComposition'
+import './work-art-direction.css'
 
 export function WorkArtwork({ concept, title, loadNow = false, active = false }: {
   concept: WorkConcept
@@ -20,17 +22,11 @@ export function WorkArtwork({ concept, title, loadNow = false, active = false }:
   }, [reveal])
   const { stem, widths, width, height } = concept.image
   const base = `${import.meta.env.BASE_URL}work/${stem}`
-  const sizes = concept.theme ? '(max-width: 767px) 73vw, clamp(240px, 24vw, 336px)' : {
-    wide: '(min-width: 1000px) 750px, 85vw',
-    portrait: '(min-width: 768px) 320px, 85vw',
-    square: '(min-width: 768px) 465px, 85vw',
-  }[concept.format]
+  const sizes = '(prefers-reduced-motion: reduce) and (max-width: 575px) calc(100vw - 36px), (max-width: 767px) 73vw, clamp(240px, 24vw, 336px)'
   const sources = (extension: string) => widths.map((size) => `${base}-${size}.${extension} ${size}w`).join(', ')
 
-  return (
-    <div className={`work-ad work-ad--${concept.format} work-ad--${concept.id}${concept.theme ? ` work-ad--${concept.theme}` : ''}`} data-ready={ready}>
-      <p className="work-ad-brand">{title}</p>
-      <picture className="work-ad-photo">
+  const photo = (
+    <picture className="work-ad-photo">
         <source type="image/avif" srcSet={sources('avif')} sizes={sizes} />
         <source type="image/webp" srcSet={sources('webp')} sizes={sizes} />
         <img
@@ -46,13 +42,13 @@ export function WorkArtwork({ concept, title, loadNow = false, active = false }:
           onError={() => setFailed(true)}
           draggable={false}
         />
-      </picture>
-      <div className="work-ad-copy">
-        <p className="work-ad-headline">{concept.headline}</p>
-        <p>{concept.description}</p>
-        <p className="work-ad-action">{concept.action} <span aria-hidden="true">→</span></p>
-      </div>
-      {active && !ready && <p className="work-art-status" role="status">{failed ? 'Artwork could not load.' : 'Loading artwork…'}</p>}
+    </picture>
+  )
+
+  return (
+    <div className="work-ad" data-ready={ready} data-concept={concept.id}>
+      <WorkComposition concept={concept} title={title} photo={photo} />
+      {(failed || (active && !ready)) && <p className="work-art-status" role={active ? 'status' : undefined}>{failed ? 'Artwork could not load.' : 'Loading artwork…'}</p>}
     </div>
   )
 }
