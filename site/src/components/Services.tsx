@@ -7,7 +7,6 @@ export function Services() {
         <div>
           <p className="section-kicker">{services.label}</p>
           <h2 id="services-title" className="h2">{services.titleLead}{' '}<br />{services.titleEnd}</h2>
-          <p className="quiet">{services.intro}</p>
         </div>
         <dl className="line-list service-list">
           {services.items.map((item) => (

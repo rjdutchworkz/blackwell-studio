@@ -50,6 +50,10 @@ Do not enable GitHub Pages or change DNS from this preview. The later custom-dom
 
 The portfolio shows ads for fictional brands. The cards use a photo crop from the responsive `{id}-4x5-{width}` AVIF and WebP files in `public/work/`. Edit the ad copy in `src/content/work.ts` and adjust the photo crop and typography in `src/index.css` when replacing the artwork. `scripts/build-assets.mjs` regenerates the source images, favicon PNGs and `public/og.png` from the handoff assets.
 
+## Review screenshots
+
+With the local preview running, use `node scripts/capture-review.cjs <output-folder>` to export 2× desktop and mobile PNGs. The script uses Microsoft Edge and an existing Playwright installation. If Playwright is installed outside the project, point `BLACKWELL_PLAYWRIGHT` to its module directory. The script waits for the gallery artwork to decode, pauses the track at its starting point, and crops section images from the full-page render.
+
 ## Hero
 
 The hero is an original WebGL point field (about 1,200 points on desktop, 700 on tablet, device pixel ratio capped at 1.5). It pauses off screen and when the tab is hidden. Phones, `prefers-reduced-motion`, save-data, and low-power devices get a static Canvas 2D poster. If WebGL cannot start, the poster is used. If Canvas also fails, a static SVG is shown. The headline and buttons render without waiting for the canvas.

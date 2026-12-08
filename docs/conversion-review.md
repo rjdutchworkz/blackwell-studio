@@ -12,21 +12,9 @@ After launch approval, test whether the large opening campaign encourages more v
 
 Ottervale already represents premium homeware and e-commerce. Marlow & Pitch demonstrates appointment-led advertising for a specialist service, and Halvard Bakehouse shows a local retail visit as the desired action. All three are speculative, with no client or performance claims. The current collection gives prospects creative range. Higher-consideration enquiries for interiors and automotive are the clearest gaps.
 
-### Optional concept briefs
+### Production briefs
 
-Use fictional names and original artwork. Keep generated images free of lettering, logos, badges and identifiable third-party products. Add the advertising copy as selectable text during layout. Label each project as speculative on the portfolio page.
-
-**Bespoke kitchen consultations**
-
-- Audience and goal. Homeowners planning a premium renovation who want to book a design consultation before choosing a supplier.
-- Artwork. A photoreal editorial interior with dark-stained oak joinery, a honed limestone island, a softly lit window and one restrained domestic detail. Side lighting should reveal the joinery and stone texture. Keep the left third visually quiet and keep core joinery and worktop details within the center 60% of the frame. Produce a landscape 3:2 master plus a portrait 4:5 crop.
-- Composition. A horizontal interior spread. Keep the text left aligned over the quiet part of the room and let the island lead into the image. Headline “Start with how you live.” Supporting copy “Bespoke kitchens designed around your routine.” Action “Book a design consultation.”
-
-**Independent dealership test drives**
-
-- Audience and goal. Buyers comparing premium used cars who want to reserve a test drive.
-- Artwork. An unbadged, fictional estate car seen in a rear three-quarter view on a wet dealership forecourt at blue hour. Use restrained reflections, a credible vehicle shape and clear separation between bodywork and the background. Keep the top quarter dark and open and put the car through the middle of the frame. Produce a vertical 4:5 master and a square crop.
-- Composition. A photography-led poster with a short line across the sky and a compact action near the lower edge. Headline “Take the long way.” Supporting copy “Meet your next car on the road.” Action “Reserve a test drive.”
+See [Portfolio production briefs](portfolio-production-briefs.md) for the three proposed campaigns and the single-brief comparison. Keep the approved work in place until the new artwork is approved.
 
 ## Measurement after launch approval
 

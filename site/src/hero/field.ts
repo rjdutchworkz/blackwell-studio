@@ -1,14 +1,14 @@
 /**
- * Original hero field. Silver and ivory points drift into a B and a slow orbit.
+ * Original hero field. Warm Ivory and Muted Rose Gold points form a B and a slow orbit.
  * Not derived from any third-party particle demo.
  */
 
 export type HeroVisual = 'live' | 'poster' | 'fallback'
 
 const MAX_PARTICLES = 2000
-const IVORY = [244, 241, 234]
-const WHITE = [255, 255, 255]
-const SILVER = [185, 189, 195]
+const IVORY = [242, 238, 230]
+const PALE_ROSE = [225, 201, 188]
+const ROSE_GOLD = [186, 142, 120]
 const RIPPLE_DURATION = 540
 const RIPPLE_REACH = 112
 const RIPPLE_WIDTH = 14
@@ -165,7 +165,7 @@ function buildField(cssW: number, cssH: number): Field {
     field.drift[i] = 1.4 + rand() * 1.8
     field.size[i] = 1.35 + rand() * 1.15
     field.kind[i] = 0
-    const tone = rand() > 0.72 ? WHITE : rand() > 0.38 ? IVORY : SILVER
+    const tone = rand() > 0.72 ? PALE_ROSE : rand() > 0.38 ? IVORY : ROSE_GOLD
     paint(i, tone, 0.72 + rand() * 0.28)
     i += 1
   }
@@ -181,7 +181,7 @@ function buildField(cssW: number, cssH: number): Field {
     field.y[i] = field.orbitCy + Math.sin(phase) * field.orbitRy
     field.homeX[i] = field.x[i]
     field.homeY[i] = field.y[i]
-    paint(i, rand() > 0.8 ? IVORY : SILVER, 0.28 + rand() * 0.32)
+    paint(i, rand() > 0.8 ? IVORY : ROSE_GOLD, 0.18 + rand() * 0.24)
     i += 1
   }
 
@@ -198,7 +198,7 @@ function buildField(cssW: number, cssH: number): Field {
     field.drift[i] = 8 + rand() * 14
     field.size[i] = 0.8 + rand() * 0.7
     field.kind[i] = 2
-    paint(i, rand() > 0.5 ? SILVER : IVORY, 0.12 + rand() * 0.22)
+    paint(i, rand() > 0.5 ? ROSE_GOLD : IVORY, 0.08 + rand() * 0.14)
     i += 1
   }
   field.n = i
@@ -228,7 +228,7 @@ void main() {
   vec2 p = gl_PointCoord - vec2(0.5);
   float d = length(p);
   if (d > 0.5) discard;
-  float alpha = smoothstep(0.5, 0.28, d) * v_color.a;
+  float alpha = (1.0 - smoothstep(0.28, 0.5, d)) * v_color.a;
   gl_FragColor = vec4(v_color.rgb, alpha);
 }
 `
@@ -284,7 +284,7 @@ export function mountHeroField(
     }
   }
 
-  const gl = mode === 'live' ? canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: false }) : null
+  const gl = mode === 'live' ? canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false }) : null
 
   if (mode === 'live' && !gl) {
     const ctx = context2d()
@@ -321,7 +321,7 @@ export function mountHeroField(
     uResolution = gl.getUniformLocation(next, 'u_resolution')
     uDpr = gl.getUniformLocation(next, 'u_dpr')
     gl.enable(gl.BLEND)
-    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
     gl.clearColor(0, 0, 0, 0)
     return Boolean(posBuf && colorBuf && sizeBuf)
   }
@@ -459,7 +459,7 @@ export function mountHeroField(
       canvas.height = bh
       if (gl && live) {
         gl.enable(gl.BLEND)
-        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA)
+        gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
         gl.clearColor(0, 0, 0, 0)
       }
     }

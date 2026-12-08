@@ -25,11 +25,11 @@ function desiredMode(): FieldMode {
 function HeroSvgFallback() {
   return (
     <svg className="hero-fallback" viewBox="0 0 800 900" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
-      <g fill="none" stroke="#B9BDC3" strokeWidth="1.2">
+      <g fill="none" stroke="var(--rose-gold)" strokeWidth="1.2">
         <ellipse cx="560" cy="400" rx="210" ry="270" opacity="0.45" />
         <ellipse cx="560" cy="400" rx="150" ry="200" opacity="0.3" />
       </g>
-      <g fill="none" stroke="#F4F1EA" strokeWidth="1.4" opacity="0.85">
+      <g fill="none" stroke="var(--warm-ivory)" strokeWidth="1.4" opacity="0.85">
         <path d="M430 230 V610" />
         <path d="M430 230 H500 C630 230 650 340 505 400 H430" />
         <path d="M430 400 H530 C670 400 680 610 515 610 H430" />
