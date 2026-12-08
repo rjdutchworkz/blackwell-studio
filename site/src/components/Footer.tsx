@@ -67,10 +67,7 @@ export function Footer({ inert = false }: { inert?: boolean }) {
             </li>
           </ul>
         </nav>
-        <div className="legal">
-          <span>{footer.copyright}</span>
-          <span className="pending">{footer.pending}</span>
-        </div>
+        <p className="footer-copyright">{footer.copyright}</p>
       </div>
     </footer>
   )

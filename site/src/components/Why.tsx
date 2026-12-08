@@ -3,8 +3,8 @@ import { Reveal } from './Reveal'
 
 export function Why() {
   return (
-    <section className="section on-ivory" id="why" aria-labelledby="why-title" tabIndex={-1}>
-      <div className="shell">
+    <section className="section on-ivory studio-approach" id="why" aria-labelledby="why-title" tabIndex={-1}>
+      <div className="shell" id="about">
         <Reveal>
           <div className="section-head">
             <p className="label">{why.label}</p>
@@ -12,14 +12,6 @@ export function Why() {
               {why.title}
             </h2>
             <p className="quiet">{why.line}</p>
-          </div>
-          <div className="why-grid">
-            {why.cards.map((card) => (
-              <article className="why-card" key={card.index}>
-                <p className="label">{card.index}</p>
-                <h3 className="card-title">{card.title}</h3>
-              </article>
-            ))}
           </div>
         </Reveal>
       </div>

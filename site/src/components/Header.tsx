@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import { navCta, primaryNav } from '../content/navigation'
 import { SHOW_WORK } from '../content/work'
 import { goTo } from '../lib/navigate'
@@ -60,9 +60,14 @@ export function Header() {
     }
   }, [open, setOpen])
 
-  const closeAndGo = (id: string) => {
+  const closeForNavigation = () => {
     returnFocus.current = false
-    setOpen(false)
+    // The destination cannot take focus while the main content is inert.
+    flushSync(() => setOpen(false))
+  }
+
+  const closeAndGo = (id: string) => {
+    closeForNavigation()
     if (!onHome) {
       window.location.assign(`${sitePath('/')}#${id}`)
       return
@@ -144,7 +149,7 @@ export function Header() {
               </div>
               <nav aria-label="Primary">
                 <ul className="menu-list">
-                  {items.map((item, index) => (
+                  {items.map((item) => (
                     <li key={item.id}>
                       <a
                         href={sectionHref(route, item.id)}
@@ -155,7 +160,6 @@ export function Header() {
                         }}
                       >
                         <StaggerLabel text={item.label} />
-                        <span className="menu-index">{String(index + 1).padStart(2, '0')}</span>
                       </a>
                     </li>
                   ))}
@@ -166,10 +170,7 @@ export function Header() {
                   href={onHome ? navCta.href : `${sitePath('/')}#quote`}
                   label={navCta.label}
                   variant="primary"
-                  onNavigate={() => {
-                    returnFocus.current = false
-                    setOpen(false)
-                  }}
+                  onNavigate={closeForNavigation}
                 />
               </div>
             </div>,

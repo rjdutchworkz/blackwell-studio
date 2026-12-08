@@ -1,68 +1,49 @@
-# Launch checklist for blackwellstudio.nl
+# Blackwell Studio launch runbook
 
-This file is documentation only. Do not enable GitHub Pages, dispatch the workflow, or change DNS until the owner approves publication. The preview on `feature/website-v2-build` stays `noindex`.
+Status is **NO-GO for public release** while the legal copy and mail migration checks below are open. Cloudflare Pages is the proposed host for `blackwellstudio.nl`. This runbook is for a future, explicitly approved release.
 
-## What the launch build does
+## Cloudflare Pages build
 
-From `site/`:
+| Setting | Value |
+|---|---|
+| Framework preset | React (Vite) |
+| Root directory | `site` |
+| Build image | v3. Node is pinned in `site/.node-version`. |
+| Build command | `npm ci && npm run build` |
+| Build output | `dist` relative to `site` |
+| Build variable | `SKIP_DEPENDENCY_INSTALL=1` |
+| Application base | `/`. Leave `VITE_BASE` unset. |
+| Preview environment | Leave release variables unset. Keep automatic preview deployments disabled. |
+| Production environment | Only after editorial and legal sign-off, set `VITE_PUBLIC_LAUNCH=true`, `VITE_SITE_URL=https://blackwellstudio.nl` and `VITE_LEGAL_DRAFT=false`. |
 
-```bash
-VITE_PUBLIC_LAUNCH=true VITE_SITE_URL=https://blackwellstudio.nl npm run build
-```
+Use the reviewed release commit and the production branch the owner selects. Disable automatic production builds until the owner approves release. If a hosted preview is separately approved, restrict access before publishing it. The default `pages.dev` production hostname and custom domains require their own protection or redirect rules. [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Build image](https://developers.cloudflare.com/pages/configuration/build-image/) · [Branch controls](https://developers.cloudflare.com/pages/configuration/branch-build-controls/) · [Preview access](https://developers.cloudflare.com/pages/configuration/preview-deployments/)
 
-That build:
+Only `site/dist` is the publishable output. It includes a Pages `_headers` file, prerendered `index.html`, `privacy.html`, `terms.html` and `404.html`. Pages serves the legal files at the extensionless paths `/privacy` and `/terms`. The top-level `404.html` makes unmatched pages and assets return a 404 response instead of a homepage fallback. The build reuses the site's content security policy in the HTML. [Serving Pages](https://developers.cloudflare.com/pages/configuration/serving-pages/) · [Static headers](https://developers.cloudflare.com/pages/configuration/headers/)
 
-- sets `<meta name="robots" content="index, follow">`
-- writes `robots.txt` with `Allow: /` and a `Sitemap:` line
-- writes `sitemap.xml` for `https://blackwellstudio.nl/`, `/privacy` and `/terms`
-- sets canonical and `og:image` / `twitter:image` to `https://blackwellstudio.nl/...` (`og.png` is 1200 by 630)
-- hides the “Design preview, not live.” banner
+The local preview keeps its banner, legal draft notices, HTML and HTTP `noindex, nofollow`, `robots.txt` with `Disallow: /` and no sitemap. The production switch fails while the legal draft flag, placeholders, draft notices or draft legal descriptions remain. After approval, verify that the release artifact uses absolute canonical and social URLs, lists `/`, `/privacy` and `/terms` in the sitemap, and keeps the 404 page non-indexable.
 
-Without those variables, `npm run build` stays the preview: `noindex, nofollow`, `Disallow: /`, no sitemap.
+## Domain migration and Zoho mail
 
-The draft notice on `/privacy` and `/terms` stays until `VITE_LEGAL_DRAFT=false`.
+The 8 December 2026 public DNS check found Namecheap BasicDNS, Zoho EU MX at priorities 10, 20 and 50, and one apex SPF policy, `v=spf1 include:zohomail.eu ~all`. There was no public `_dmarc.blackwellstudio.nl` TXT response from either authoritative nameserver or the independent resolver. Verify that result in the current zone, confirm the intended policy with the owner, and use the exact configured DKIM selectors from Zoho when validating the migration.
 
-## GitHub Pages
+1. Export the entire current authoritative zone and save the active nameservers, TTLs and DNSSEC/DS settings privately. A live lookup can verify known names. Use the existing zone and Zoho Mail Admin Console to inventory all names, including DKIM selectors that cannot be discovered by a generic public lookup.
+2. Before replacing nameservers, import the zone into Cloudflare and compare the old and new records by owner name, type, value and priority. Copy all active Zoho MX records, the single SPF policy at the correct name, every DKIM selector and TXT or CNAME target, the DMARC TXT policy, and any Zoho verification records or mail-related CNAMEs. Keep mail-related CNAMEs DNS-only. Keep existing mail policy values and priorities. Resolve any missing or conflicting records with the owner before cutover.
+3. Check DNSSEC status at the registrar and in the current zone. If the current zone is signed, plan the DS transition before swapping nameservers. Cloudflare documents removing the old DS and waiting for expiry when migrating without a coordinated multi-signer setup. After the new zone is stable, enable DNSSEC and publish its DS record if approved.
+4. Once authorized, delegate the domain to the Cloudflare-assigned nameservers and compare the active zone with the saved zone again. Apex hosting on Pages requires Cloudflare nameservers. Add the apex to the Pages project through Custom domains. Add or route `www` to the canonical apex while preserving paths and query strings. Confirm TLS issuance and check any CAA records before launch. Apply only the website routing changes and keep mail records as verified in step 2.
+5. After propagation, compare MX, SPF, all known DKIM selectors and DMARC against the baseline. Verify the domains in Zoho, then use an owner-approved internal test mailbox for inbound and outbound checks. Inspect the received authentication headers. Verify HTTPS, site routes, the 404 status, the apex redirect, metadata and `robots.txt` directly on the approved domain.
+6. Keep the provider's original zone active during the migration. If mail or web routing fails, restore the previous delegation or web routing as appropriate. Restore compatible DNSSEC settings with the rollback and verify resolution and mail again.
 
-Pages is not enabled by this repository. The workflow `.github/workflows/pages.yml` does not run on push. It runs only from the Actions tab, on manual dispatch, and only if the confirmation input is exactly `LAUNCH`. Do not dispatch it until the owner has approved launch and a person has enabled GitHub Pages for this repository (source: GitHub Actions).
+[Cloudflare custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Zone import and export](https://developers.cloudflare.com/dns/manage-dns-records/how-to/import-and-export/) · [DNS migration preparation](https://developers.cloudflare.com/learning-paths/dns-best-practices/concepts/phase-2/) · [Zoho MX settings](https://www.zoho.com/mail/help/adminconsole/configure-email-delivery.html)
 
-The workflow builds `site/` with the launch variables, writes `CNAME` into the artifact, and deploys that artifact. It does not change Namecheap.
+## Legal and owner sign-off
 
-### CNAME file
+Confirm these items against the actual business setup and vendor accounts. Retain the draft notices until the final text is approved.
 
-The workflow writes this single line into the Pages artifact:
+| Document | Open items |
+|---|---|
+| Privacy and terms | Effective or updated date on each page, actual legal owner and trade name, legal form, KvK registration, VAT ID where applicable, and approved address for publication. Review each document with the owner and legal adviser. |
+| Privacy | Retention period for business and tax records, and a separate period for ordinary enquiries. Confirm the Zoho contracting entity, role and region. Confirm the Cloudflare contracting entity, role, applicable data-processing terms and enabled services. Verify actual request data, logging settings, log retention and any separately retained copies. Confirm each provider's processing locations, any transfers outside the EEA and the safeguards actually used. Confirm the stated lawful bases, data sharing, rights workflow and the cookies/analytics statement against production settings. |
+| Terms | Quote validity, VAT rate or KOR and reverse-charge treatment, whether to use the proposed 50/50 deposit and payment schedule, invoice payment deadline, and the business payment account before taking deposits. Confirm copyright transfer or licence and its media, territory and duration. Confirm liability cap, claim notification period, force-majeure termination threshold and competent court/district. Decide any pre-start cancellation fee, how work in progress is valued, and the refund deadline and method. Confirm the commercial terms and B2B-only acceptance process before use. |
+| Operations | Approve the Pages project and release commit, verify the current Zoho DKIM selectors from the zone and account, and resolve or confirm the DMARC policy before migration. Confirm the ownership and operation of both business inboxes. |
 
-```text
-blackwellstudio.nl
-```
-
-Do not commit that file on the preview branch.
-
-## Namecheap BasicDNS records to add
-
-Add only these records. Do not edit or delete the existing Zoho mail records (MX, SPF, DKIM, or DMARC). Email for info@ and sales@ depends on those records.
-
-| Type | Host | Value |
-| --- | --- | --- |
-| A | @ | 185.199.108.153 |
-| A | @ | 185.199.109.153 |
-| A | @ | 185.199.110.153 |
-| A | @ | 185.199.111.153 |
-| CNAME | www | rjdutchworkz.github.io |
-
-GitHub shows a domain-verification TXT record when the custom domain is added (host similar to `_github-pages-challenge-rjdutchworkz`, value generated by GitHub). Add that TXT record as GitHub displays it. Do not invent the token.
-
-After DNS has propagated and the site answers on HTTPS, turn on **Enforce HTTPS** in the GitHub Pages settings.
-
-## Warning: Zoho mail records
-
-Do not touch MX, SPF, DKIM, or DMARC records. Those belong to Zoho and keep info@blackwellstudio.nl and sales@blackwellstudio.nl working. Adding the A and www records above does not require changing them.
-
-## After launch
-
-1. `https://blackwellstudio.nl/` loads, and `https://www.blackwellstudio.nl/` redirects to the apex.
-2. `https://blackwellstudio.nl/sitemap.xml` returns 200 and lists `/`, `/privacy` and `/terms`.
-3. `https://blackwellstudio.nl/robots.txt` allows crawling and points at the sitemap.
-4. View source shows `index, follow`, the canonical URL, and `og:image` `https://blackwellstudio.nl/og.png`.
-5. Add the property in Google Search Console and submit the sitemap.
-6. Confirm the Zoho mailbox still receives mail.
+Update the legal page descriptions in `site/src/content/pages.ts` with the approved content. Keep a dated record of the sign-off and approved release commit.

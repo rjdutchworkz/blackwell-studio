@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { About } from './components/About'
 import { Contact } from './components/Contact'
+import { Faq } from './components/Faq'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { MenuProvider, useMenu } from './components/MenuContext'
@@ -8,7 +8,7 @@ import { NotFoundPage } from './components/NotFoundPage'
 import { PreviewBanner } from './components/PreviewBanner'
 import { PrivacyPage } from './components/PrivacyPage'
 import { Process } from './components/Process'
-import { Quote } from './components/Quote'
+import { Services } from './components/Services'
 import { SiteRouteProvider } from './components/SiteRoute'
 import { TermsPage } from './components/TermsPage'
 import { Why } from './components/Why'
@@ -37,8 +37,12 @@ function Frame({ route }: { route: RouteId }) {
       if (!id) return
       document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' })
     }
+    const initialHash = requestAnimationFrame(onPop)
     window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
+    return () => {
+      cancelAnimationFrame(initialHash)
+      window.removeEventListener('popstate', onPop)
+    }
   }, [])
 
   return (
@@ -52,11 +56,11 @@ function Frame({ route }: { route: RouteId }) {
         {route === 'home' ? (
           <>
             <Hero />
-            <Why />
             {SHOW_WORK ? <Work /> : null}
-            <Quote />
+            <Services />
+            <Why />
             <Process />
-            <About />
+            <Faq />
             <Contact />
           </>
         ) : null}
