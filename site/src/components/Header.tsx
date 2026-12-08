@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { createPortal, flushSync } from 'react-dom'
 import { navCta, primaryNav } from '../content/navigation'
 import { SHOW_WORK } from '../content/work'
 import { goTo } from '../lib/navigate'
@@ -60,9 +60,14 @@ export function Header() {
     }
   }, [open, setOpen])
 
-  const closeAndGo = (id: string) => {
+  const closeForNavigation = () => {
     returnFocus.current = false
-    setOpen(false)
+    // The destination cannot take focus while the main content is inert.
+    flushSync(() => setOpen(false))
+  }
+
+  const closeAndGo = (id: string) => {
+    closeForNavigation()
     if (!onHome) {
       window.location.assign(`${sitePath('/')}#${id}`)
       return
@@ -165,10 +170,7 @@ export function Header() {
                   href={onHome ? navCta.href : `${sitePath('/')}#quote`}
                   label={navCta.label}
                   variant="primary"
-                  onNavigate={() => {
-                    returnFocus.current = false
-                    setOpen(false)
-                  }}
+                  onNavigate={closeForNavigation}
                 />
               </div>
             </div>,

@@ -9,7 +9,7 @@ The older static reference stays in `../preview/index.html`. Do not replace it.
 From this directory:
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -18,7 +18,7 @@ npm run dev
 ## Build and preview
 
 ```bash
-npm install
+npm ci
 npm run build
 npm run preview
 ```
@@ -27,28 +27,26 @@ npm run preview
 
 ## Preview build and launch build
 
-The default build is the design preview. It keeps `noindex, nofollow`, `robots.txt` with `Disallow: /`, no sitemap, and the “Design preview, not live.” banner.
+The default build keeps the “Design preview” banner, the draft notices, HTML and Pages header `noindex, nofollow`, and `robots.txt` with `Disallow: /`. It omits the sitemap.
 
 ```bash
 npm run build
 npm run preview
 ```
 
-The public build is opt-in. It does not run unless both variables are set. It writes `index, follow`, allows crawling, adds `sitemap.xml` for `/`, `/privacy` and `/terms`, and uses absolute canonical and `og:image` URLs on `https://blackwellstudio.nl`.
+The public build requires explicit release settings and approved legal content. It writes `index, follow`, allows crawling, adds `sitemap.xml` for `/`, `/privacy` and `/terms`, and uses absolute canonical and social-image URLs on `https://blackwellstudio.nl`.
 
 ```bash
-VITE_PUBLIC_LAUNCH=true VITE_SITE_URL=https://blackwellstudio.nl npm run build
+VITE_PUBLIC_LAUNCH=true VITE_SITE_URL=https://blackwellstudio.nl VITE_LEGAL_DRAFT=false npm run build
 ```
 
-`VITE_LEGAL_DRAFT` defaults to showing the draft notice on `/privacy` and `/terms`. Set `VITE_LEGAL_DRAFT=false` only after legal review.
-
-Do not enable GitHub Pages or change DNS from this preview. The later custom-domain steps are in `../docs/LAUNCH.md`. A project-site base path, if ever used, is `VITE_BASE=/blackwell-studio/`. Leave `VITE_BASE` unset for the apex site.
+The build blocks a public release with the draft flag or draft legal content still present. Cloudflare Pages is the proposed static host. Leave `VITE_BASE` unset and follow [the launch runbook](../docs/LAUNCH.md) when publication and DNS changes are authorized.
 
 ## Work section
 
 `src/content/work.ts` exports `SHOW_WORK`. It is `true` for this preview. Set it to `false` to remove the section and its navigation links.
 
-The portfolio shows ads for fictional brands. The cards use a photo crop from the responsive `{id}-4x5-{width}` AVIF and WebP files in `public/work/`. Edit the ad copy in `src/content/work.ts` and adjust the photo crop and typography in `src/index.css` when replacing the artwork. `scripts/build-assets.mjs` regenerates the source images, favicon PNGs and `public/og.png` from the handoff assets.
+The portfolio shows ads for fictional brands with responsive AVIF and WebP artwork in `public/work/`. `src/content/work.ts` holds the ad copy and image definitions. `src/components/WorkComposition.tsx` and `src/components/work-art-direction.css` own the ad layouts. `scripts/build-assets.mjs` regenerates images, favicon PNGs and `public/og.png` from the handoff assets.
 
 ## Review screenshots
 
@@ -64,4 +62,4 @@ Self-hosted. Cormorant Garamond and Inter come from Fontsource. IBM Plex Mono 40
 
 ## Brand
 
-The wordmark is Direction A, outlined, from the supplied SVG. `public/brand/wordmark-A-ink.svg` is the ivory mark for ink backgrounds. `public/brand/wordmark-A-ivory.svg` is the ink mark for ivory backgrounds. On screen the React wordmark uses `currentColor`. The header uses that wordmark from 1121px up (never below 176px wide). At tablet and mobile widths the header uses the B monogram. The production build prerenders the homepage and legal routes. React hydrates that markup in the browser. The prerendered content and direct sales email link remain available with JavaScript off. MIT copyright and permission notices ship in `dist/licenses/THIRD-PARTY-NOTICES.txt`.
+The wordmark is Direction A, outlined, from the supplied SVG. The React wordmark uses `currentColor`. The header uses the wordmark on desktop and phones and the B monogram at tablet widths. The production build prerenders the homepage, legal routes and a static 404. React hydrates that markup in the browser. The prerendered content and direct sales email link remain available with JavaScript off. MIT copyright and permission notices ship in `dist/licenses/THIRD-PARTY-NOTICES.txt`.

@@ -44,13 +44,13 @@ export function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>GitHub Pages hosting logs.</strong> The website is hosted on GitHub Pages. When you visit it, GitHub
-          may automatically log technical data such as your IP address, the date and time of the request, the page
-          requested, and your browser or device information. We do not operate our own analytics and we do not keep a
-          separate copy of these logs.
+          <strong>Website hosting.</strong> Cloudflare Pages is the proposed host. Website requests can involve technical
+          data such as an IP address, request time, requested page, and browser or device information. The actual
+          processing and logging settings must be confirmed before publication.
         </li>
         <li>
-          <strong>Emails you send us (Zoho Mail).</strong> The site has no contact forms. If you email us at
+          <strong>Emails you send us (Zoho Mail).</strong> The enquiry form prepares a draft in your email app or copies
+          it to your device clipboard. The website has no submission server. If you email us at
           info@blackwellstudio.nl or sales@blackwellstudio.nl, we receive your email address, your name and job title
           (if you include them), your organisation's name, the content of your message and any attachments, plus
           normal email metadata. These emails are processed in Zoho Mail.
@@ -61,7 +61,7 @@ export function PrivacyPage() {
       <h2>Why we use it and our legal basis (GDPR)</h2>
       <ul>
         <li>
-          <strong>Hosting the website, keeping it secure and stopping abuse.</strong> Data: GitHub Pages hosting logs.
+          <strong>Hosting the website, keeping it secure and stopping abuse.</strong> Data: technical request information.
           Legal basis: legitimate interest (art. 6(1)(f) GDPR) in running a secure and working website.
         </li>
         <li>
@@ -86,18 +86,17 @@ export function PrivacyPage() {
           <Placeholder>[Contracting Zoho entity and data-centre region – TO BE CONFIRMED BY OWNER]</Placeholder>
         </li>
         <li>
-          <strong>GitHub</strong> (website host, GitHub Pages). GitHub processes hosting logs when you visit the site.{' '}
-          <Placeholder>[Whether GitHub acts as our processor or as an independent controller for these logs – TO BE CONFIRMED BY OWNER]</Placeholder>
+          <strong>Cloudflare</strong> (proposed website host).{' '}
+          <Placeholder>[Contracting entity, processing role, data-processing terms and enabled services – TO BE CONFIRMED BY OWNER]</Placeholder>
         </li>
       </ul>
       <p>We do not sell your data. We only share it with others where the law requires us to.</p>
 
       <h2>Transfers outside the EU</h2>
       <p>
-        GitHub, and possibly Zoho, may process data outside the European Economic Area, including in the United
-        States. In those cases the transfer relies on an appropriate safeguard, for example the EU-US Data Privacy
-        Framework and/or Standard Contractual Clauses – <Placeholder>[TO BE CONFIRMED BY OWNER]</Placeholder>. To ask
-        about these safeguards, contact info@blackwellstudio.nl.
+        <Placeholder>[Cloudflare and Zoho processing locations, any transfers outside the European Economic Area,
+        and the actual safeguards for those transfers – TO BE CONFIRMED BY OWNER]</Placeholder>. To ask about the
+        applicable safeguards, contact info@blackwellstudio.nl.
       </p>
 
       <h2>How long we keep your data</h2>
@@ -108,8 +107,8 @@ export function PrivacyPage() {
           requires.
         </li>
         <li>
-          <strong>Hosting logs:</strong> GitHub keeps these under its own retention policy. We do not keep separate
-          copies.
+          <strong>Hosting logs:</strong>{' '}
+          <Placeholder>[Logging configuration, provider retention and whether the studio keeps copies – TO BE CONFIRMED BY OWNER]</Placeholder>.
         </li>
       </ul>
 

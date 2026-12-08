@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
-import { currentPath } from './lib/routes'
+import { currentPath, routeFromPath } from './lib/routes'
 import './index.css'
 
 const root = document.getElementById('root')
@@ -13,5 +13,6 @@ const app = (
   </StrictMode>
 )
 
-if (root.dataset.prerendered === currentPath()) hydrateRoot(root, app)
+const rendered = root.dataset.prerendered
+if (rendered && routeFromPath(rendered) === routeFromPath(currentPath())) hydrateRoot(root, app)
 else createRoot(root).render(app)

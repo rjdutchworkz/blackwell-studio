@@ -21,11 +21,17 @@ export function Work() {
   const [visible, setVisible] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(false)
   const [paused, setPaused] = useState(false)
+  const [notesOpen, setNotesOpen] = useState(false)
   const [ready, setReady] = useState(false)
-  const [failed, setFailed] = useState(false)
+  const [unavailable, setUnavailable] = useState<string[]>([])
   const duplicate = approached && !reduceMotion
-  const displayed = approached || reduceMotion ? advertisements : advertisements.slice(0, 4)
-  const moving = duplicate && ready && visible && inView && !paused
+  const available = advertisements.filter(({ concept }) => !unavailable.includes(concept.id))
+  const staticFallback = duplicate && available.length < 2
+  const canLoop = duplicate && !staticFallback
+  const displayed = duplicate && available.length
+    ? available
+    : approached || reduceMotion ? advertisements : advertisements.slice(0, 4)
+  const moving = canLoop && ready && visible && inView && !paused && !notesOpen
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -51,6 +57,7 @@ export function Work() {
   useEffect(() => {
     if (!duplicate || !firstLoop.current || !rail.current) {
       setReady(false)
+      setUnavailable([])
       return
     }
     const group = firstLoop.current
@@ -63,12 +70,21 @@ export function Work() {
     measure()
     const resize = new ResizeObserver(measure)
     resize.observe(group)
-    const decode = () => Promise.all(Array.from(track.querySelectorAll('img'), (image) => image.decode()))
-    setFailed(false)
-    void decode().then(() => {
-      if (!cancelled) setReady(true)
-    }).catch(() => {
-      if (!cancelled) setFailed(true)
+    const artwork = Array.from(track.querySelectorAll<HTMLElement>('.work-ad[data-concept]'))
+    const decoded = artwork.map(async (ad) => {
+      const image = ad.querySelector('img')
+      if (!image) throw new Error('Campaign image missing')
+      await image.decode()
+    })
+    void Promise.allSettled(decoded).then((results) => {
+      if (cancelled) return
+      const failedIds = new Set<string>()
+      results.forEach((result, index) => {
+        const id = artwork[index]?.dataset.concept
+        if (result.status === 'rejected' && id) failedIds.add(id)
+      })
+      setUnavailable([...failedIds])
+      setReady(true)
     })
     return () => {
       cancelled = true
@@ -84,9 +100,9 @@ export function Work() {
           <p className="quiet">{workSection.note}</p>
         </div>
         <div className="work-exhibition">
-          <div className="work-stage" ref={stage} data-failed={failed}>
+          <div className="work-stage" ref={stage} data-failed={staticFallback}>
             <div className="work-track" ref={rail} data-ready={ready} data-moving={moving}>
-              {(duplicate && !failed ? [false, true] : [false]).map((copy) => (
+              {(canLoop ? [false, true] : [false]).map((copy) => (
                 <div
                   className="work-loop"
                   key={String(copy)}
@@ -104,7 +120,7 @@ export function Work() {
                         title={campaign.title}
                         concept={concept}
                         active={!copy && index === 0}
-                        loadNow={duplicate && !failed}
+                        loadNow={canLoop}
                       />
                     </article>
                   ))}
@@ -113,7 +129,7 @@ export function Work() {
             </div>
           </div>
           <div className="work-gallery-footer">
-            <details className="editorial-details concept-details">
+            <details className="editorial-details concept-details" onToggle={(event) => setNotesOpen(event.currentTarget.open)}>
               <summary>Campaign notes</summary>
               <dl className="campaign-brief">
                 {workCampaigns.map((campaign) => (
@@ -124,15 +140,14 @@ export function Work() {
                 ))}
               </dl>
             </details>
-            {!reduceMotion && !failed && (
+            {!reduceMotion && !staticFallback && (
               <button
                 className="work-gallery-toggle"
                 type="button"
-                aria-label={paused ? 'Play gallery' : 'Pause gallery'}
                 onClick={() => setPaused(!paused)}
               >
                 <span aria-hidden="true">{paused ? '▷' : 'Ⅱ'}</span>
-                {paused ? 'Play' : 'Pause'}
+                {paused ? 'Play' : 'Pause'}<span className="sr-only"> gallery</span>
               </button>
             )}
           </div>

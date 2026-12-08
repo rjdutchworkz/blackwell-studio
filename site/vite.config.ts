@@ -41,19 +41,19 @@ function previewLegalPages(base: string): Plugin {
     configurePreviewServer(server) {
       server.middlewares.use((request, _response, next) => {
         const [path, query] = (request.url ?? '').split(/(?=\?)/, 2)
-        if (paths.has(path)) request.url = `${path}/index.html${query ?? ''}`
+        const canonical = path.replace(/\/$/, '')
+        if (paths.has(canonical)) request.url = `${canonical}.html${query ?? ''}`
         next()
       })
     },
   }
 }
 
-// VITE_BASE is read at build time. Leave it unset for local `/`.
-// A later GitHub Pages deploy of this repo would use `/blackwell-studio/`.
-// VITE_PUBLIC_LAUNCH=true with VITE_SITE_URL=https://blackwellstudio.nl switches the public build.
+// Cloudflare Pages and localhost both serve from the root.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const base = env.VITE_BASE || '/'
+  readLaunch(env)
 
   return {
     base,
