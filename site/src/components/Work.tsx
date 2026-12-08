@@ -8,8 +8,8 @@ function srcSet(id: string, ext: 'avif' | 'webp') {
 
 function WorkExample({ concept }: { concept: WorkConcept }) {
   const sizes = concept.id === 'halvard'
-    ? '(min-width: 900px) min(1380px, 94vw), calc(100vw - 40px)'
-    : '(min-width: 900px) 48vw, calc(100vw - 40px)'
+    ? '(min-width: 900px) min(864px, 92vw), min(560px, calc(100vw - 40px))'
+    : '(min-width: 900px) min(490px, 52vw), min(560px, calc(100vw - 40px))'
   const fallback = `${import.meta.env.BASE_URL}work/${concept.id}-4x5-720.webp`
 
   return (

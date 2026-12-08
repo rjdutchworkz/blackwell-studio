@@ -1344,7 +1344,12 @@ html:not(.js) .enquiry-form { display: none; }
 #work .section-head .h2 { font-size: clamp(3rem, 7.7vw, 7.25rem); }
 #work .section-head .quiet { margin: 0; color: var(--wine-text); }
 
-.work-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(26px, 4.5vw, 64px); }
+.work-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 48px);
+  max-width: 35rem;
+  margin-inline: auto;
+}
 .work-ad { border: 0; }
 .work-meta {
   padding: 10px 0 14px;
@@ -1428,22 +1433,25 @@ html:not(.js) .enquiry-form { display: none; }
 .site-footer { border-top: 0; background: var(--obsidian); }
 
 @media (min-width: 900px) {
-  .work-grid { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); row-gap: 0; }
-  .work-card:not(.work-feature) { max-width: 620px; width: 100%; }
+  .work-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0 clamp(20px, 3vw, 36px);
+    max-width: 54rem;
+  }
   .work-feature {
     display: block;
     grid-column: 1 / -1;
     grid-row: span 1;
-    margin-bottom: clamp(44px, 6vw, 90px);
+    margin-bottom: clamp(32px, 4vw, 48px);
   }
   .work-feature .work-ad {
     --photo-width: 103%;
     aspect-ratio: 2.19;
-    padding: clamp(24px, 4.3vw, 68px);
+    padding: clamp(24px, 3.2vw, 40px);
   }
   .work-feature .work-ad-photo { top: 50%; transform: translate(-50%, -50%); }
   .work-feature .work-ad-copy { max-width: 64ch; }
-  .work-feature .work-ad-headline { font-size: clamp(3.25rem, 7.1cqi, 8rem); max-width: 16ch; }
+  .work-feature .work-ad-headline { font-size: clamp(2.5rem, 7.1cqi, 3.5rem); max-width: 16ch; }
   .work-feature .work-ad::after {
     background: linear-gradient(90deg, #101619e6, #1016193b 52%, transparent 72%),
                 linear-gradient(0deg, #101619ed, transparent 56%);
@@ -1454,8 +1462,8 @@ html:not(.js) .enquiry-form { display: none; }
     align-items: baseline;
     gap: 12px 24px;
   }
-  .work-ad--marlow .work-ad-headline { font-size: clamp(1.6rem, 11cqi, 4.25rem); }
-  .work-ad--ottervale .work-ad-headline { font-size: clamp(1.6rem, 9.5cqi, 4rem); }
+  .work-ad--marlow .work-ad-headline { font-size: clamp(1.6rem, 11cqi, 2.65rem); }
+  .work-ad--ottervale .work-ad-headline { font-size: clamp(1.6rem, 9.5cqi, 2.65rem); }
 }
 
 @media (max-width: 767px) {
