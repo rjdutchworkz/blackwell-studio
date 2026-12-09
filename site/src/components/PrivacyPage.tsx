@@ -58,6 +58,9 @@ export function PrivacyPage() {
       </ul>
       <p>We do not ask for special categories of personal data. Please do not send them to us.</p>
 
+      <h2>Package adviser and customer administration</h2>
+      <p>The adviser runs locally in the browser. Answers are not sent or stored by the website; a visitor may choose to include their answers in an email enquiry. Customer briefings and order records may later be handled in Google Forms, Sheets and Drive. Before launch, confirm the actual Google and AI production provider processing arrangements, retention, access controls and international transfer safeguards. These draft statements require review against the tools actually enabled.</p>
+
       <h2>Why we use it and our legal basis (GDPR)</h2>
       <ul>
         <li>
