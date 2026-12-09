@@ -8,6 +8,7 @@ export interface NavItem {
 export const primaryNav: NavItem[] = [
   { href: '#work', id: 'work', label: 'Work', requiresWork: true },
   { href: '#services', id: 'services', label: 'Services' },
+  { href: '#adviser', id: 'adviser', label: 'Package adviser' },
   { href: '#why', id: 'why', label: 'Studio' },
 ]
 
