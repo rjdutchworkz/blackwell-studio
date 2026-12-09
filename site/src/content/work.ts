@@ -1,4 +1,6 @@
-export const SHOW_WORK = true
+// Existing speculative artwork stays in the repository as an internal design reference.
+// Re-enable only after replacing it with real-brand work with documented written permission.
+export const SHOW_WORK = false
 
 export const workSection = {
   title: 'Selected work',
