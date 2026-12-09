@@ -71,7 +71,7 @@ export function TermsPage() {
       <h2>Quotes and acceptance</h2>
       <ul>
         <li>
-          Every engagement starts with a Quote. We do not publish fixed prices on the website. Enquiries are made by
+          Every engagement starts with a Quote. Indicative package prices may be shown after completing the package adviser; the written Quote controls the final scope and price. Enquiries are made by
           email; we do not offer consumer checkout.
         </li>
         <li>
@@ -89,16 +89,14 @@ export function TermsPage() {
       <h2>Scope and deliverables</h2>
       <ul>
         <li>
-          Unless the Quote says otherwise, a Package includes <strong>three distinct static ad concepts</strong>, each
-          with ad <strong>copy and a call-to-action (CTA)</strong>, and <strong>one bundled revision round</strong> as
-          described under Revisions.
+          Essential provisionally includes two videos (one original concept and one variation), two static ads, advertising copy and one consolidated revision round. Signature provisionally includes five videos (three original concepts and two variations), five static ads, advertising copy and two consolidated revision rounds. Bespoke scope is agreed in the Quote. Final deliverables are confirmed in the Quote.
         </li>
         <li>
           Formats, sizes and file types are <strong>as stated in the Quote</strong>.
         </li>
         <li>
           Unless the Quote says otherwise, the following are not included: media buying, advertising budget, campaign
-          management, video or animation, printing, and anything else not listed in the Quote. Extra work requires a
+          management, printing, and anything else not listed in the Quote. Extra work requires a
           new or updated Quote.
         </li>
       </ul>
@@ -106,10 +104,9 @@ export function TermsPage() {
       <h2>Revisions</h2>
       <ul>
         <li>
-          Each Order includes <strong>one consolidated revision round</strong>. The Client sends all feedback together
-          in one email.
+          Essential includes one consolidated revision round; Signature includes two. Bespoke revisions are specified in the Quote. The Client sends all feedback together in one email.
         </li>
-        <li>Further revisions, or changes that go beyond the original brief, are extra work as described under Scope and deliverables.</li>
+        <li>Additional revision rounds within the agreed scope cost EUR 65 excluding VAT; new concepts or changes beyond the original brief require a separate Quote. Urgent delivery, if agreed and available, carries a 25% surcharge.</li>
       </ul>
 
       <h2>Timelines</h2>
@@ -147,15 +144,13 @@ export function TermsPage() {
         <li>
           Fees are as stated in the Quote and/or invoice, exclusive of VAT unless the Quote says otherwise.{' '}
           <Placeholder>
-            [VAT treatment — TO BE CONFIRMED BY OWNER: whether VAT is charged, the applicable rate, or the
-            small-business scheme (KOR); and reverse-charge treatment for eligible EU B2B clients.]
+            [VAT treatment — TO BE CONFIRMED BY OWNER: standard VAT system selected; verify the applicable rate and reverse-charge or other cross-border treatment for each client.]
           </Placeholder>
         </li>
         <li>
           <strong>Payment schedule:</strong> unless the Quote states otherwise,{' '}
           <Placeholder>
-            [PROPOSAL, TO BE CONFIRMED BY OWNER before publication: 50% of the fee is payable as a deposit on written
-            acceptance of the Quote; the remaining 50% is payable on delivery of the Deliverables]
+            [APPROVED COMMERCIAL POLICY — LEGAL REVIEW REQUIRED: Essential is payable 100% upfront. Signature and the founding client offer require 50% upfront and 50% before final delivery. Bespoke milestones are agreed in the Quote. Production starts only after cleared upfront payment and receipt of required materials; final delivery requires full cleared payment.]
           </Placeholder>
           .
         </li>
@@ -170,7 +165,7 @@ export function TermsPage() {
         </li>
         <li>
           Invoicing cannot begin until Blackwell Studio has completed the required business setup (including KvK
-          registration, VAT identification number where applicable, and a business payment account). Until then, no
+          registration, VAT identification number where applicable, and a payment account permitted for business use). Until then, no
           invoice will be issued and no deposit can be collected.
         </li>
       </ul>
@@ -193,6 +188,9 @@ export function TermsPage() {
           marketing <strong>with the Client's prior written consent</strong>.
         </li>
       </ul>
+
+      <h2>AI-assisted production</h2>
+      <p>Blackwell Studio may use AI-assisted tools in creative production. The Quote specifies applicable usage rights and third-party licence restrictions. We do not promise exclusive copyright in material that is not eligible for copyright protection. Both parties must cooperate on any legally required disclosures and the Client must approve factual product claims before publishing.</p>
 
       <h2>No performance guarantee</h2>
       <p>
@@ -262,15 +260,14 @@ export function TermsPage() {
           <strong>Cancellation before work starts.</strong> The Client may cancel an Order by email to
           sales@blackwellstudio.nl, before we have started work. Any amount already paid is refunded, minus{' '}
           <Placeholder>
-            [cancellation or administration fee, if any – TO BE CONFIRMED BY OWNER; proposal: no fee if cancellation is
-            received before work starts]
+            [no fee for work not performed; any actual preparatory work completed must be documented and accounted for – LEGAL REVIEW REQUIRED]
           </Placeholder>
           .
         </li>
         <li>
           <strong>Cancellation after work has started.</strong> The Client may cancel by email. The Client pays for
           work already performed up to the cancellation date{' '}
-          <Placeholder>[method: pro rata or per completed stage – TO BE CONFIRMED BY OWNER]</Placeholder>. Any amount
+          <Placeholder>[actual work completed, documented using time and agreed scope or completed stages – method to be reviewed before publication]</Placeholder>. Any amount
           paid for <strong>work not yet performed</strong> is refunded.
         </li>
         <li>
