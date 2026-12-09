@@ -47,3 +47,12 @@ Confirm these items against the actual business setup and vendor accounts. Retai
 | Operations | Approve the Pages project and release commit, verify the current Zoho DKIM selectors from the zone and account, and resolve or confirm the DMARC policy before migration. Confirm the ownership and operation of both business inboxes. |
 
 Update the legal page descriptions in `site/src/content/pages.ts` with the approved content. Keep a dated record of the sign-off and approved release commit.
+
+
+## Commercial integration review (private local preview)
+
+The approved commercial model is one-time B2B Essential and Signature packages with Bespoke recommended only when the adviser identifies custom requirements. Package pricing is not displayed until all four questions are answered and submitted. The public source repository must not contain actual package price values; configure approved prices in ignored `site/.env.local` for local preview and in the approved deployment environment only after explicit release approval. Vite client variables are included in browser bundles: this is presentation gating, not confidential price protection. A genuinely confidential price requires a server-side mechanism. Do not enable the founding offer unless an eligible slot among the first three Signature customers remains.
+
+Existing fictional portfolio artwork is retained as an internal reference but is not rendered. Do not enable the gallery until its contents are replaced with real-brand work with written permission. If the repository itself must be confidential, the owner must review repository visibility separately.
+
+Do not deploy or merge into the production branch without owner approval. Noindex is not access control; any separately approved hosted preview must have access restrictions. Verify mobile layout, accessibility, all 36 adviser combinations, email draft, configured and missing-price states, reset, and the complete production build before merging. Validate deliverables against production testing. Legal drafts and all original release blockers remain open.
