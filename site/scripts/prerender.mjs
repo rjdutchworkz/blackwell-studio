@@ -13,6 +13,7 @@ if (launch.isLaunch !== readLaunch(process.env).isLaunch) {
 
 const { render, pageMeta } = await import(pathToFileURL(resolve(root, 'dist-ssr/entry-server.js')).href)
 const template = readFileSync(resolve(root, 'dist/index.html'), 'utf8')
+  .replace(/<noscript>[\s\S]*?<\/noscript>/, '')
 const pages = Object.entries(pageMeta).map(([path, meta]) => ({ path, ...meta, app: render(path) }))
 if (launch.isLaunch) {
   const unresolved = pages.filter(({ path, app, description }) =>
@@ -58,7 +59,6 @@ for (const page of [...pages, notFound]) {
   const { path, app } = page
   let html = applyMeta(template, page)
   html = html.replace('<div id="root"></div>', `<div id="root" data-prerendered="${path}">${app}</div>`)
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, '')
   if (!html.includes(page.title) || (!page.notFound && !html.includes('rel="canonical"'))) {
     throw new Error(`Meta missing for ${path}`)
   }

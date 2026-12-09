@@ -1,6 +1,7 @@
-// Existing speculative artwork stays in the repository as an internal design reference.
-// Re-enable only after replacing it with real-brand work with documented written permission.
-export const SHOW_WORK = false
+import { IS_LAUNCH } from '../launch'
+
+// The original exhibition can be reviewed in a local or authenticated preview.
+export const SHOW_WORK = !IS_LAUNCH && import.meta.env.VITE_PRIVATE_SPEC_PORTFOLIO === 'true'
 
 export const workSection = {
   title: 'Selected work',

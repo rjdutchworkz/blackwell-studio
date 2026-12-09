@@ -10,6 +10,7 @@ const sections = [
   ['hero', '.hero'],
   ['selected-work', '#work'],
   ['services', '#services'],
+  ['package-adviser', '#adviser'],
   ['process', '#process'],
   ['faq', '#faq'],
   ['enquiry', '#quote'],
@@ -18,13 +19,15 @@ const sections = [
 async function preparePage(page) {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto(url, { waitUntil: 'networkidle' })
-  await page.locator('.work-stage').scrollIntoViewIfNeeded()
-  await page.locator('.work-track[data-ready=true]').waitFor()
-  await page.getByRole('button', { name: 'Pause gallery' }).click()
-  await page.locator('.work-track').evaluate((track) => {
-    const animation = track.getAnimations()[0]
-    if (animation) animation.currentTime = 0
-  })
+  if (await page.locator('.work-stage').count()) {
+    await page.locator('.work-stage').scrollIntoViewIfNeeded()
+    await page.locator('.work-track[data-ready=true]').waitFor()
+    await page.getByRole('button', { name: 'Pause gallery' }).click()
+    await page.locator('.work-track').evaluate((track) => {
+      const animation = track.getAnimations()[0]
+      if (animation) animation.currentTime = 0
+    })
+  }
   await returnToTop(page)
 }
 
@@ -56,7 +59,8 @@ async function cropSection(page, homepage, device, name, selector) {
 async function capture() {
   if (!output) throw new Error('Provide an output folder: node scripts/capture-review.cjs <folder> [url]')
   await fs.mkdir(output, { recursive: true })
-  const browser = await chromium.launch({ channel: 'msedge', args: ['--no-proxy-server'] })
+  const channel = process.env.BLACKWELL_BROWSER || (process.platform === 'win32' ? 'msedge' : undefined)
+  const browser = await chromium.launch({ channel, args: ['--no-proxy-server'] })
 
   try {
     for (const [device, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844]]) {
@@ -69,7 +73,9 @@ async function capture() {
         fullPage: true,
         animations: 'disabled',
       })
-      for (const [name, selector] of sections) await cropSection(page, homepage, device, name, selector)
+      for (const [name, selector] of sections) {
+        if (await page.locator(selector).count()) await cropSection(page, homepage, device, name, selector)
+      }
 
       if (mobile) {
         await returnToTop(page)
