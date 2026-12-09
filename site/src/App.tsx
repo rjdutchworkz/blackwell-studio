@@ -8,6 +8,7 @@ import { NotFoundPage } from './components/NotFoundPage'
 import { PreviewBanner } from './components/PreviewBanner'
 import { PrivacyPage } from './components/PrivacyPage'
 import { Process } from './components/Process'
+import { PackageAdviser } from './components/PackageAdviser'
 import { Services } from './components/Services'
 import { SiteRouteProvider } from './components/SiteRoute'
 import { TermsPage } from './components/TermsPage'
@@ -58,6 +59,7 @@ function Frame({ route }: { route: RouteId }) {
             <Hero />
             {SHOW_WORK ? <Work /> : null}
             <Services />
+            <PackageAdviser />
             <Why />
             <Process />
             <Faq />
